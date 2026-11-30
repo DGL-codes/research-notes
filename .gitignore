@@ -1,0 +1,4 @@
+_site/
+wiki/
+.venv/
+__pycache__/

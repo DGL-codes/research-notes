@@ -1,0 +1,38 @@
+name: Publish research notes
+
+on:
+  push:
+    branches: [main]
+  gollum:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Fetch Wiki
+        run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+      - name: Build reading website
+        run: |
+          python3 -m pip install -r website/requirements.txt
+          python3 website/build.py wiki _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

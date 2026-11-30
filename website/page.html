@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="科研杂谈 · 研究问题、创新、实验与论文写作的笔记。">
+  <title>$title</title>
+  <link rel="stylesheet" href="${root}style.css">
+  <script src="${root}site.js" defer></script>
+</head>
+<body data-root="$root">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="topbar">
+    <a class="brand" href="${root}index.html"><span class="brand-mark" aria-hidden="true">研</span>科研杂谈</a>
+    <div class="top-actions"><a href="https://github.com/DGL-codes/research-notes/wiki">编辑 Wiki</a><a href="https://github.com/DGL-codes/research-notes">GitHub</a><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">目录</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box"><label for="search">搜索文章</label><div class="search-input"><input id="search" type="search" placeholder="搜索标题或正文" autocomplete="off" enterkeyhint="search"><kbd>/</kbd></div></div>
+      <nav aria-label="文章导航">
+        <a class="home-link" href="${root}index.html" $home_current>文章目录</a>
+        <p class="nav-label">科研笔记</p>
+        $navigation
+      </nav>
+      <a class="sidebar-license" href="${root}license.html">MIT License</a>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="search-results" hidden aria-label="搜索结果"><h1>搜索结果</h1><p id="search-status" role="status"></p><div id="search-list"></div></section>
+      <div id="page-content">$mobile_toc$content</div>
+      <footer>科研杂谈<span>·</span><a href="${root}license.html">MIT License</a></footer>
+    </main>
+    <aside class="page-toc" aria-label="本页章节">$toc</aside>
+  </div>
+</body>
+</html>
